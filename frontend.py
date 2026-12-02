@@ -1,5 +1,4 @@
 from pathlib import Path
-
 import io
 import streamlit as st
 import pymupdf
@@ -103,17 +102,20 @@ def file_import(upload_file, source, target):
             )
 #pdf need fixing
         elif upload_file.type == 'application/pdf':
-            file_content = ''
-            if source == target:
-                converted_text = file_content
-            else:
-                converter = converters.get((source, target))
-
-                if converter:
-                    converted_text = converter(file_content)
-                else:
-                    st.error("Bu yo'nalish qo'llab quvvatlanmaydi.")
-                    return
+            working_doc = pymupdf.open(upload_file)
+            page_data = page.get_text('dict')
+            for block in page_data['blocks']:
+                if 'lines' not in block:
+                    continue
+                for line in block['lines']:
+                    for span in line['spans']:
+                        original_text = span['text']
+                        bbox = span['bbox']
+                        if 'taqiqlamoq' in original_text.lower():
+                            converted_text = converter(original_text)
+                            st.write('Original:', original_text)
+                            st.write('Converted:', converted_text)
+                            st.write('Bbox', bbox)
             st.download_button(
                 label = 'Yuklab olish',
                 data = converted_text,
