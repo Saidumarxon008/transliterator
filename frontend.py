@@ -102,7 +102,7 @@ def file_import(upload_file, source, target):
             )
 #pdf need fixing
         elif upload_file.type == 'application/pdf':
-            working_doc = pymupdf.open(upload_file)
+            working_doc = pymupdf.open(stream=upload_file, filetype='pdf')
             page_data = page.get_text('dict')
             for block in page_data['blocks']:
                 if 'lines' not in block:
