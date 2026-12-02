@@ -103,19 +103,20 @@ def file_import(upload_file, source, target):
 #pdf need fixing
         elif upload_file.type == 'application/pdf':
             working_doc = pymupdf.open(stream=upload_file, filetype='pdf')
-            page_data = page.get_text('dict')
-            for block in page_data['blocks']:
-                if 'lines' not in block:
-                    continue
-                for line in block['lines']:
-                    for span in line['spans']:
-                        original_text = span['text']
-                        bbox = span['bbox']
-                        if 'taqiqlamoq' in original_text.lower():
-                            converted_text = converter(original_text)
-                            st.write('Original:', original_text)
-                            st.write('Converted:', converted_text)
-                            st.write('Bbox', bbox)
+            for page in working_doc:
+                page_data = page.get_text('dict')
+                for block in page_data['blocks']:
+                    if 'lines' not in block:
+                        continue
+                    for line in block['lines']:
+                        for span in line['spans']:
+                            original_text = span['text']
+                            bbox = span['bbox']
+                            if 'taqiqlamoq' in original_text.lower():
+                                converted_text = converter(original_text)
+                                st.write('Original:', original_text)
+                                st.write('Converted:', converted_text)
+                                st.write('Bbox', bbox)
             st.download_button(
                 label = 'Yuklab olish',
                 data = converted_text,
