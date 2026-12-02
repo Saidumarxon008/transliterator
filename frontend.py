@@ -104,6 +104,9 @@ def file_import(upload_file, source, target):
         elif upload_file.type == 'application/pdf':
             working_doc = pymupdf.open(stream=upload_file, filetype='pdf')
             converter = converters.get((source, target))
+            # font_path = Path(__file__).parent/'fonts'/'ttf'/'DejaVuSans.ttf'
+
+            font = pymupdf.Font(fontfile=str(font_path))
             for page in working_doc:
                 page_data = page.get_text('dict')
                 for block in page_data['blocks']:
@@ -114,12 +117,13 @@ def file_import(upload_file, source, target):
                             original_text = span['text']
                             bbox = span['bbox']
                             rect = pymupdf.Rect(span['bbox'])
+                            text_width = font.text_length(original_text)
                             if original_text:
                                 st.write(rect.width)
                                 st.write(rect.height)
                                 st.write(bbox)
-                                st.write(float(bbox) <= rect.width)
-                                if bbox <= rect.width:
+                                st.write(text_width <= rect.width)
+                                if text_width <= rect.width:
                                     converted_text = converter(original_text)
             pdf_bytes = working_doc.tobytes()
             st.download_button(
