@@ -104,8 +104,7 @@ def file_import(upload_file, source, target):
         elif upload_file.type == 'application/pdf':
             working_doc = pymupdf.open(stream=upload_file, filetype='pdf')
             converter = converters.get((source, target))
-            # font_path = Path(__file__).parent/'fonts'/'ttf'/'DejaVuSans.ttf'
-
+            font_path = Path(__file__).parent/'fonts'/'ttf'/'DejaVuSans.ttf'
             font = pymupdf.Font(fontfile=str(font_path))
             for page in working_doc:
                 page_data = page.get_text('dict')
