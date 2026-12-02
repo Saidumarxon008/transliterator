@@ -118,9 +118,10 @@ def file_import(upload_file, source, target):
                                 st.write('Original:', original_text)
                                 st.write('Converted:', converted_text)
                                 st.write('Bbox', bbox)
+            pdf_bytes = working_doc.tobytes()
             st.download_button(
                 label = 'Yuklab olish',
-                data = converted_text,
+                data = pdf_bytes,
                 file_name=f'Path(upload_file.name)_converterd.pdf',
                 mime = 'application/pdf'
             )
