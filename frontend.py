@@ -118,7 +118,7 @@ def file_import(upload_file, source, target):
                                 st.write(rect.width)
                                 st.write(rect.height)
                                 st.write(bbox)
-                                st.write(bbox <= rect.width)
+                                st.write(float(bbox) <= rect.width)
                                 if bbox <= rect.width:
                                     converted_text = converter(original_text)
             pdf_bytes = working_doc.tobytes()
