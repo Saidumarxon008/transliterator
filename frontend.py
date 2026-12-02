@@ -113,11 +113,14 @@ def file_import(upload_file, source, target):
                         for span in line['spans']:
                             original_text = span['text']
                             bbox = span['bbox']
-                            if 'taqiqlamoq' in original_text.lower():
-                                converted_text = converter(original_text)
-                                st.write('Original:', original_text)
-                                st.write('Converted:', converted_text)
-                                st.write('Bbox', bbox)
+                            rect = pymupdf.Rect(span['bbox'])
+                            if original_text:
+                                st.write(rect.width)
+                                st.write(rect.height)
+                                st.write(bbox)
+                                st.write(bbox <= rect.width)
+                                if bbox <= rect.width:
+                                    converted_text = converter(original_text)
             pdf_bytes = working_doc.tobytes()
             st.download_button(
                 label = 'Yuklab olish',
