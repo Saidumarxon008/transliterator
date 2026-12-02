@@ -103,7 +103,7 @@ def file_import(upload_file, source, target):
 #pdf need fixing
         elif upload_file.type == 'application/pdf':
             working_doc = pymupdf.open(stream=upload_file, filetype='pdf')
-            converter = converters.get_source((source, target))
+            converter = converters.get((source, target))
             for page in working_doc:
                 page_data = page.get_text('dict')
                 for block in page_data['blocks']:
