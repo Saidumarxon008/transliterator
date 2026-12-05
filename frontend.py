@@ -127,6 +127,13 @@ def file_import(upload_file, source, target):
                                 st.write("Font size:", span['size'])
                                 st.write("Required height:", required_height)
                                 st.write("Original height:", rect.height)
+                                result = page.insert_textbox(
+                                    rect, 
+                                    converted_text, 
+                                    fontname='myfont',
+                                    fontsize=max_fontsize
+                                )
+                                st.write('Insertion result:', result)
                                 if text_width <= rect.width and required_height <= rect.height:
                                     replacements.append((rect, converted_text, span['size']))
             st.write(len(replacements))
