@@ -102,10 +102,11 @@ def file_import(upload_file, source, target):
             )
 #pdf need fixing
         elif upload_file.type == 'application/pdf':
-            working_doc = pymupdf.open(stream=upload_file, filetype='pdf')
+            working_doc = pymupdf.open(stream=upload_file.getvalue(), filetype='pdf')
             converter = converters.get((source, target))
             font_path = Path(__file__).parent/'fonts'/'ttf'/'DejaVuSans.ttf'
             font = pymupdf.Font(fontfile=str(font_path))
+            replacements = []
             for page in working_doc:
                 page_data = page.get_text('dict')
                 for block in page_data['blocks']:
@@ -116,16 +117,14 @@ def file_import(upload_file, source, target):
                             original_text = span['text']
                             bbox = span['bbox']
                             rect = pymupdf.Rect(span['bbox'])
-                            text_width = font.text_length(original_text)
                             if original_text:
-                                st.write("Font path:", font_path)
-                                st.write("Font exists:", font_path.exists())
-                                st.write(rect.width)
-                                st.write(rect.height)
-                                st.write(bbox)
-                                st.write(text_width <= rect.width)
-                                if text_width <= rect.width:
-                                    converted_text = converter(original_text)
+                            converted_text = converter(original_text)
+                            text_width = font.text_length(converted_text, fontsize=span['size'])
+                            required_height = (font.ascender - font.descender) * span['size']
+                        
+                                if text_width <= rect.width and required_height <= rect.height:
+                                    replacements.append((rect, converted_text, span['size']))
+            st.write(len(replacement))
             pdf_bytes = working_doc.tobytes()
             st.download_button(
                 label = 'Yuklab olish',
