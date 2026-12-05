@@ -118,9 +118,9 @@ def file_import(upload_file, source, target):
                             bbox = span['bbox']
                             rect = pymupdf.Rect(span['bbox'])
                             if original_text:
-                            converted_text = converter(original_text)
-                            text_width = font.text_length(converted_text, fontsize=span['size'])
-                            required_height = (font.ascender - font.descender) * span['size']
+                                converted_text = converter(original_text)
+                                text_width = font.text_length(converted_text, fontsize=span['size'])
+                                required_height = (font.ascender - font.descender) * span['size']
                         
                                 if text_width <= rect.width and required_height <= rect.height:
                                     replacements.append((rect, converted_text, span['size']))
