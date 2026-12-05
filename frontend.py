@@ -136,7 +136,7 @@ def file_import(upload_file, source, target):
                                     rect, 
                                     converted_text, 
                                     fontname='myfont',
-                                    fontsize=8
+                                    fontsize=7.5
                                 )
                                 st.write('Insertion result:', result)
                                 if text_width <= rect.width and required_height <= rect.height:
