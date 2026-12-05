@@ -107,48 +107,41 @@ def file_import(upload_file, source, target):
             font_path = Path(__file__).parent/'fonts'/'ttf'/'DejaVuSans.ttf'
             font = pymupdf.Font(fontfile=str(font_path))
             replacements = []
+
             for page in working_doc:
                 page_data = page.get_text('dict')
+
                 for block in page_data['blocks']:
                     if 'lines' not in block:
                         continue
+
                     for line in block['lines']:
                         for span in line['spans']:
                             original_text = span['text']
-                            bbox = span['bbox']
-                            rect = pymupdf.Rect(span['bbox'])
-                            if original_text:
-                                converted_text = converter(original_text)
-                                text_width = font.text_length(converted_text, fontsize=span['size'])
-                                required_height = (font.ascender - font.descender) * span['size']
-                                max_fontsize = rect.height / (font.ascender - font.descender)
-                                page.insert_font(
-                                    fontname='myfont',
-                                    fontfile=str(font_path)
-                                )
 
-                                st.write('Original font size:', span['size'])
-                                st.write('Maximum font size:', max_fontsize)
-                                st.write("Font size:", span['size'])
-                                st.write("Required height:", required_height)
-                                st.write("Original height:", rect.height)
-                                test_rect = pymupdf.Rect(
-                                    rect.x0,
-                                    rect.y0,
-                                    rect.x0 + 2 * rect.width,
-                                    rect.y1 + 2 * rect.height
-                                )
-                                result = page.insert_textbox(
-                                    test_rect, 
-                                    converted_text, 
-                                    fontname='myfont',
-                                    fontsize=10.56
-                                )
-                                st.write('Insertion result:', result)
-                                if text_width <= rect.width and required_height <= rect.height:
-                                    replacements.append((rect, converted_text, span['size']))
-            st.write('Replacements:',len(replacements))
+                            if original_text:
+                                rect = pymupdf.Rect(span['bbox'])
+                                converted_text = converter(original_text)
+                                replacements.append((rect, converted_text))
+            for page, rect, converted_text in replacements:
+                page.add_redact_annot(rect, fill=(1,1,1))
+            for page in working_doc:
+                page.apply_redactions(images=0, graphics=0)
+            for page, rect, converted_text in replacements:
+                result = page.insert_textbox(
+                    rect, 
+                    converted_text,
+                    fontname='myfont',
+                    fontfile=str(font_path),
+                    fontsize=7.7
+                    color=(0,0,0)
+                )
+            if result < 0:
+                st.warning(f'Text did not fit: {converted_text}')
+
             pdf_bytes = working_doc.tobytes()
+            working_doc.close()
+            
             st.download_button(
                 label = 'Yuklab olish',
                 data = pdf_bytes,
