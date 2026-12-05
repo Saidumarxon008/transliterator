@@ -133,7 +133,7 @@ def file_import(upload_file, source, target):
                     converted_text,
                     fontname='myfont',
                     fontfile=str(font_path),
-                    fontsize=7.7
+                    fontsize=7.7,
                     color=(0,0,0)
                 )
             if result < 0:
@@ -141,7 +141,7 @@ def file_import(upload_file, source, target):
 
             pdf_bytes = working_doc.tobytes()
             working_doc.close()
-            
+
             st.download_button(
                 label = 'Yuklab olish',
                 data = pdf_bytes,
