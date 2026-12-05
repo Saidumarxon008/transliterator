@@ -132,14 +132,20 @@ def file_import(upload_file, source, target):
                                 st.write("Font size:", span['size'])
                                 st.write("Required height:", required_height)
                                 st.write("Original height:", rect.height)
+                                test_rect = pymupdf.Rect(
+                                    rect.x0,
+                                    rect.y0,
+                                    rect.x0 + 2 * rect.width,
+                                    rect.y1
+                                )
                                 result = page.insert_textbox(
-                                    rect, 
+                                    test_rect, 
                                     converted_text, 
                                     fontname='myfont',
                                     fontsize=10.56
                                 )
                                 st.write('Insertion result:', result)
-                                if text_width <= 2 * rect.width and required_height <= rect.height:
+                                if text_width <= rect.width and required_height <= rect.height:
                                     replacements.append((rect, converted_text, span['size']))
             st.write('Replacements:',len(replacements))
             pdf_bytes = working_doc.tobytes()
