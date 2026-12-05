@@ -118,6 +118,8 @@ def file_import(upload_file, source, target):
                             rect = pymupdf.Rect(span['bbox'])
                             text_width = font.text_length(original_text)
                             if original_text:
+                                st.write("Font path:", font_path)
+                                st.write("Font exists:", font_path.exists())
                                 st.write(rect.width)
                                 st.write(rect.height)
                                 st.write(bbox)
