@@ -141,7 +141,7 @@ def file_import(upload_file, source, target):
                                 st.write('Insertion result:', result)
                                 if text_width <= 2 * rect.width and required_height <= rect.height:
                                     replacements.append((rect, converted_text, span['size']))
-            st.write(len(replacements))
+            st.write('Replacements:',len(replacements))
             pdf_bytes = working_doc.tobytes()
             st.download_button(
                 label = 'Yuklab olish',
