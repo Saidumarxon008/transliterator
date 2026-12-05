@@ -136,7 +136,7 @@ def file_import(upload_file, source, target):
                                     rect.x0,
                                     rect.y0,
                                     rect.x0 + 2 * rect.width,
-                                    rect.y1
+                                    rect.y1 + 2 * rect.height
                                 )
                                 result = page.insert_textbox(
                                     test_rect, 
