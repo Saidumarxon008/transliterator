@@ -126,7 +126,7 @@ def file_import(upload_file, source, target):
                                     fontname='myfont',
                                     fontfile=str(font_path)
                                 )
-                                
+
                                 st.write('Original font size:', span['size'])
                                 st.write('Maximum font size:', max_fontsize)
                                 st.write("Font size:", span['size'])
@@ -136,7 +136,7 @@ def file_import(upload_file, source, target):
                                     rect, 
                                     converted_text, 
                                     fontname='myfont',
-                                    fontsize=max_fontsize
+                                    fontsize=8
                                 )
                                 st.write('Insertion result:', result)
                                 if text_width <= rect.width and required_height <= rect.height:
