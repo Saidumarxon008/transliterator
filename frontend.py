@@ -122,11 +122,14 @@ def file_import(upload_file, source, target):
                             if original_text:
                                 rect = pymupdf.Rect(span['bbox'])
                                 converted_text = converter(original_text)
-                                replacements.append((rect, converted_text))
+                                replacements.append((page, rect, converted_text))
+
             for page, rect, converted_text in replacements:
                 page.add_redact_annot(rect, fill=(1,1,1))
+
             for page in working_doc:
                 page.apply_redactions(images=0, graphics=0)
+
             for page, rect, converted_text in replacements:
                 result = page.insert_textbox(
                     rect, 
