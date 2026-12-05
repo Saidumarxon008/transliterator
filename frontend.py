@@ -121,7 +121,12 @@ def file_import(upload_file, source, target):
                                 converted_text = converter(original_text)
                                 text_width = font.text_length(converted_text, fontsize=span['size'])
                                 required_height = (font.ascender - font.descender) * span['size']
-                        
+                                st.write("Text:", original_text)
+                                st.write("Converted:", converted_text)
+                                st.write("Width:", text_width, "/", rect.width)
+                                st.write("Required height:", required_height, "/", rect.height)
+                                st.write("Width fits:", text_width <= rect.width)
+                                st.write("Height fits:", required_height <= rect.height)
                                 if text_width <= rect.width and required_height <= rect.height:
                                     replacements.append((rect, converted_text, span['size']))
             st.write(len(replacements))
