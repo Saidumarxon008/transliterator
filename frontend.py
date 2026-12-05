@@ -122,6 +122,11 @@ def file_import(upload_file, source, target):
                                 text_width = font.text_length(converted_text, fontsize=span['size'])
                                 required_height = (font.ascender - font.descender) * span['size']
                                 max_fontsize = rect.height / (font.ascender - font.descender)
+                                page.insert_font(
+                                    fontname='myfont',
+                                    fontfile=str(font_path)
+                                )
+                                
                                 st.write('Original font size:', span['size'])
                                 st.write('Maximum font size:', max_fontsize)
                                 st.write("Font size:", span['size'])
