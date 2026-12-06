@@ -210,7 +210,7 @@ def classify_font(flags):
     is_monospaced = bool(flags & 8)
     is_serif = bool(flags & 4)
 
-    return is_bold, is_italic, is_monospaced
+    return is_bold, is_italic, is_monospaced, is_serif
 
 def choose_font_family(is_monospaced, is_serif):
     if is_monospaced:
@@ -222,6 +222,26 @@ def choose_font_family(is_monospaced, is_serif):
     else:
         return 'sans'
 
+def choose_font(flags):
+    is_bold, is_italic, is_monospaced, is_serif = classify_font(flags)
+    
+    if is_monospaced:
+        family = 'mono'
+    elif is_serif:
+        family = 'serif'
+    else:
+        family = 'sans'
+    
+    styles = {
+        (False, False): 'regular',
+        (True, False): 'bold',
+        (False, True): 'italic',
+        (True, True): 'bold_italic'
+    }
+    style = styles[(is_bold, is_italic)]
+    
+    return font_files[family][style]
+    
 font_files = {
     'sans': {
         'regular': 'DejaVuSans.ttf',
