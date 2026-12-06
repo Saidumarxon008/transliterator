@@ -118,7 +118,7 @@ def file_import(upload_file, source, target):
                     for line in block['lines']:
                         for span in line['spans']:
                             original_text = span['text']
-                            st.write(span['font'])
+                            st.write(span['font']).lower()
                             st.write(span['flags'])
                             st.write(span['text'])
 
