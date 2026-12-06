@@ -102,9 +102,9 @@ def file_import(upload_file, source, target):
             )
 #pdf need fixing
         elif upload_file.type == 'application/pdf':
-            st.write(classify_font(12))
-            st.write(classify_font(18))
-            st.write(classify_font(4))
+            for file in sorted(font_dir.glob('*.ttf')):
+                if 'Mono' in file.name or 'Serif' in file.name:
+                    st.write(file.name)
             working_doc = pymupdf.open(stream=upload_file.getvalue(), filetype='pdf')
             converter = converters.get((source, target))
             font_path = Path(__file__).parent/'fonts'/'ttf'/'DejaVuSans.ttf'

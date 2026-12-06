@@ -221,3 +221,15 @@ def choose_font_family(is_monospaced, is_serif):
 
     else:
         return 'sans'
+
+font_files = {
+    'sans': {
+        'regular': 'DejaVuSans.ttf',
+        'bold': 'DejaVuSans-Bold.ttf',
+        'italic': 'DejaVuSans-Oblique.ttf',
+        'bold_italic': 'DejaVuSans-BoldOblique.ttf'
+    },
+    'mono': {
+        
+    }
+}
