@@ -203,3 +203,10 @@ def test_engine(data, function, input_column, expected_column):
             print("FAIL:", input_text)
             print("Expected:", expected)
             print("Got:", actual)
+
+def classify_font(flags):
+    is_bold = flags & 16
+    is_italic = flags & 2
+    is_monospaced = flags & 8
+
+    return is_bold, is_italic, is_monospaced
