@@ -205,8 +205,8 @@ def test_engine(data, function, input_column, expected_column):
             print("Got:", actual)
 
 def classify_font(flags):
-    is_bold = flags & 16
-    is_italic = flags & 2
-    is_monospaced = flags & 8
+    is_bold = bool(flags & 16)
+    is_italic = bool(flags & 2)
+    is_monospaced = bool(flags & 8)
 
     return is_bold, is_italic, is_monospaced
