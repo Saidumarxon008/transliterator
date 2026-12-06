@@ -211,3 +211,13 @@ def classify_font(flags):
     is_serif = bool(flags & 4)
 
     return is_bold, is_italic, is_monospaced
+
+def choose_font_family(is_monospaced, is_serif):
+    if is_monospaced:
+        return 'mono'
+    
+    elif is_serif:
+        return 'serif'
+
+    else:
+        return 'sans'
