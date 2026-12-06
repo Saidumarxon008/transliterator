@@ -107,7 +107,6 @@ def file_import(upload_file, source, target):
             font_path = Path(__file__).parent/'fonts'/'ttf'/'DejaVuSans.ttf'
             font = pymupdf.Font(fontfile=str(font_path))
             replacements = []
-            iter()
 
             for page in working_doc:
                 page_data = page.get_text('dict')
@@ -119,9 +118,9 @@ def file_import(upload_file, source, target):
                     for line in block['lines']:
                         for span in line['spans']:
                             original_text = span['text']
-                            # st.write(span['font'])
-                            # st.write(span['flags'])
-                            # st.write(font.name)
+                            st.write(span['font'])
+                            st.write(span['flags'])
+                            st.write(span['text'])
 
                             if original_text:
                                 rect = pymupdf.Rect(span['bbox'])
