@@ -103,8 +103,12 @@ def file_import(upload_file, source, target):
 #pdf need fixing
         elif upload_file.type == 'application/pdf':
             font_dir = Path(__file__).parent / 'fonts' / 'ttf'
-            for file in sorted(font_dir.glob('*.ttf')):
-                if 'Mono' in file.name or 'Serif' in file.name:
+
+            st.write("Folder exists:", font_dir.exists())
+            st.write("Folder path:", font_dir)
+
+            if font_dir.exists():
+                for file in sorted(font_dir.iterdir()):
                     st.write(file.name)
             working_doc = pymupdf.open(stream=upload_file.getvalue(), filetype='pdf')
             converter = converters.get((source, target))
