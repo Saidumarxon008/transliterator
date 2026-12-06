@@ -256,11 +256,12 @@ font_files = {
         'italic': 'DejaVuSansMono-Oblique.ttf',
         'bold_italic': 'DejaVuSansMono-BoldOblique.ttf'
     },
-    'serif':
-        # 'regular': 'DejaVuSerif.ttf',
+    'serif': {
+        'regular': 'DejaVuSerif.ttf',
         'bold': 'DejaVuSerif-Bold.ttf',
         'italic': 'DejaVuSerif-Italic.ttf',
         'bold_italic': 'DejaVuSerif-BoldItalic.ttf'
+    },
 }
 def iter():
     for bold, italic, momo, serif in product([False, True], repeat=4):
@@ -273,6 +274,6 @@ def iter():
 
         st.write(
             f'Bold={bold}, Italic={italic}, '
-            f'Mono={mono}, Serif={serif}'
+            f'Mono={mono}, Serif={serif} -> '
             f'{choose_font(flags)}'
         )
