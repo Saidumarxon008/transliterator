@@ -208,5 +208,6 @@ def classify_font(flags):
     is_bold = bool(flags & 16)
     is_italic = bool(flags & 2)
     is_monospaced = bool(flags & 8)
+    is_serif = bool(flags & 4)
 
     return is_bold, is_italic, is_monospaced
