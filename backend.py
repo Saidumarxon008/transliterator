@@ -264,7 +264,7 @@ font_files = {
     },
 }
 def iter():
-    for bold, italic, momo, serif in product([False, True], repeat=4):
+    for bold, italic, mono, serif in product([False, True], repeat=4):
         flags = (
             (16 if bold else 0)
             | (2 if italic else 0)
