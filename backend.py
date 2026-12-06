@@ -2,6 +2,7 @@ from builtins import len, print, range, zip
 import pandas as pd
 import re
 from pathlib import Path
+from itertools import product
 #from PyPDF import PdfFileReader
 #failed import import docx2txt
 #failed import import docx
@@ -241,7 +242,7 @@ def choose_font(flags):
     style = styles[(is_bold, is_italic)]
     
     return font_files[family][style]
-    
+
 font_files = {
     'sans': {
         'regular': 'DejaVuSans.ttf',
@@ -261,3 +262,17 @@ font_files = {
         'italic': 'DejaVuSerif-Italic.ttf',
         'bold_italic': 'DejaVuSerif-BoldItalic.ttf'
 }
+def iter():
+    for bold, italic, momo, serif in product([False, True], repeat=4):
+        flags = (
+            (16 if bold else 0)
+            | (2 if italic else 0)
+            | (8 if mono else 0)
+            | (4 if serif else 0)
+        )
+
+        st.write(
+            f'Bold={bold}, Italic={italic}, '
+            f'Mono={mono}, Serif={serif}'
+            f'{choose_font(flags)}'
+        )

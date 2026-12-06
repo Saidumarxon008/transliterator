@@ -4,7 +4,7 @@ import streamlit as st
 import pymupdf
 import openpyxl
 import docx2txt as docx
-from backend import kiril_to_lotin, kiril_to_uzbek, lotin_to_kiril, lotin_to_uzbek, uzbek_to_lotin, classify_font
+from backend import kiril_to_lotin, kiril_to_uzbek, lotin_to_kiril, lotin_to_uzbek, uzbek_to_lotin, classify_font, iter
 
 st.set_page_config(
     page_title="Alifbo o‘zgartirgich",
@@ -107,6 +107,7 @@ def file_import(upload_file, source, target):
             font_path = Path(__file__).parent/'fonts'/'ttf'/'DejaVuSans.ttf'
             font = pymupdf.Font(fontfile=str(font_path))
             replacements = []
+            iter
 
             for page in working_doc:
                 page_data = page.get_text('dict')
