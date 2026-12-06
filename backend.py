@@ -230,6 +230,14 @@ font_files = {
         'bold_italic': 'DejaVuSans-BoldOblique.ttf'
     },
     'mono': {
-        
-    }
+        'regular': 'DejaVuSansMono.ttf',
+        'bold': 'DejaVuSansMono-Bold.ttf',
+        'italic': 'DejaVuSansMono-Oblique.ttf',
+        'bold_italic': 'DejaVuSansMono-BoldOblique.ttf'
+    },
+    'serif':
+        'regular': 'DejaVuSerif.ttf',
+        'bold': 'DejaVuSerif-Bold.ttf',
+        'italic': 'DejaVuSerif-Italic.ttf',
+        'bold_italic': 'DejaVuSerif-BoldItalic.ttf'
 }
