@@ -209,9 +209,9 @@ def detect_font_family(font_name):
 
     if any(name in font_name for name in ('mono', 'courier', 'consolas')):
         return 'mono'
-    elif any(name in font_name for name in ('serif', 'times', 'georgia'):
+    elif any(name in font_name for name in ('serif', 'times', 'georgia')):
         return 'serif'
-    elif any(name in font_name for name in ('sans', 'arial', 'helvetica', 'calibri'):
+    elif any(name in font_name for name in ('sans', 'arial', 'helvetica', 'calibri')):
         return 'sans'
     else:
         return None
