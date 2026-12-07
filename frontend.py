@@ -34,7 +34,7 @@ st.write("O‘zbekcha matnlarni turli alifbolarga o‘zgartiring")
 
 
 def supports_text(font, text):
-    for family, styles, in font_files.items:
+    for family, styles, in font_files.items():
         st.write(f'### {family}')
 
         for style, font_path in styles.items():
