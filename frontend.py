@@ -5,7 +5,6 @@ import pymupdf
 import openpyxl
 import docx2txt as docx
 from backend import kiril_to_lotin, kiril_to_uzbek, lotin_to_kiril, lotin_to_uzbek, uzbek_to_lotin, classify_font, detect_font_with_fallback
-
 st.set_page_config(
     page_title="Alifbo o‘zgartirgich",
     page_icon="🔤",
@@ -118,7 +117,7 @@ def file_import(upload_file, source, target):
                     for line in block['lines']:
                         for span in line['spans']:
                             original_text = span['text']
-                            st.write(detect_font_with_fallback())
+                            st.write(detect_font_with_fallback(span))
 
                             if original_text:
                                 rect = pymupdf.Rect(span['bbox'])
