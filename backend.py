@@ -245,4 +245,15 @@ def detect_font_with_fallback(span):
     if not italic_detected:
         is_italic = flag_italic
 
-    return family, is_bold, is_italic        
+    return family, is_bold, is_italic   
+
+def supports_text(font, text):
+    for family, styles, in font_files.items:
+        st.write(f'### {family}')
+
+        for style, font_path in styles.items():
+            font = pymupdf.Font(fontfile=str(font_path))
+            st.write(f'**{style}**')
+
+            for char in "Oʻzbekiston Ғалаба Қалам":
+                st.write(char, font.has_glyph(ord(char)))
