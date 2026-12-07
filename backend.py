@@ -237,7 +237,7 @@ def detect_font_style(font_name):
 def detect_font(font_name):
     family = detect_font_family(font_name)
     is_bold, is_italic, bold_detected, italic_detected = detect_font_style(font_name)
-    return family, is_bold, is_italic
+    return family, is_bold, is_italic, bold_detected, italic_detected
 
 def detect_font_with_fallback(span):
     font_name = span['font']
