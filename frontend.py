@@ -115,10 +115,10 @@ def file_import(upload_file, source, target):
                         continue
 
                     for line in block['lines']:
-                        for span in line['spans']:
-                            original_text = span['text']
-                            st.write(span['font'], '→', choose_font(span))
 
+                        for span in line['spans']:
+                            for char in "Oʻzbekiston Ғалаба Қалам":
+                                st.write(char, font.has_glyph(ord(char)))
                             if original_text:
                                 rect = pymupdf.Rect(span['bbox'])
                                 converted_text = converter(original_text)
