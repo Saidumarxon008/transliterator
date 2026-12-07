@@ -149,18 +149,17 @@ def kiril_to_uzbek(text):
 def classify_font(flags):
     is_bold = bool(flags & 16)
     is_italic = bool(flags & 2)
+
+    return is_bold, is_italic
+
+def choose_font_family(flags):
     is_monospaced = bool(flags & 8)
     is_serif = bool(flags & 4)
 
-    return is_bold, is_italic, is_monospaced, is_serif
-
-def choose_font_family(is_monospaced, is_serif):
     if is_monospaced:
         return 'mono'
-    
     elif is_serif:
         return 'serif'
-
     else:
         return 'sans'
 
@@ -237,4 +236,16 @@ def detect_font(font_name):
     return family, is_bold, is_italic
 
 def detect_font_with_fallback(span):
+    font_name = span['font']
+    flags = span['flags']
+
+    family, is_bold, is_italic = detect_font(font_name)
+    if family is None:
+        family = choose_font_family(flags)
+    if not is_bold and not is_italic:
+        is_bold, is_italic = classify_font(flags)
+
+
+    return family, is_bold, is_italic        
+
 
