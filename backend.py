@@ -163,16 +163,8 @@ def choose_font_family(flags):
     else:
         return 'sans'
 
-def choose_font(flags):
-    is_bold, is_italic, is_monospaced, is_serif = classify_font(flags)
-    
-    if is_monospaced:
-        family = 'mono'
-    elif is_serif:
-        family = 'serif'
-    else:
-        family = 'sans'
-    
+def choose_font(span):
+    family, is_bold, is_italic = detect_font_with_fallback(span)
     styles = {
         (False, False): 'regular',
         (True, False): 'bold',
