@@ -221,31 +221,36 @@ def detect_font_style(font_name):
 
     is_bold = False
     is_italic = False
+    bold_detected = False
+    italic_detected = False
 
     if any(name in font_name for name in ('bold', 'semibold', 'black', 'heavy')):
         is_bold = True
+        bold_detected = True
     
     if any(name in font_name for name in ('italic', 'ital', 'oblique')):
         is_italic = True
+        italic_detected = True
 
-    return is_bold, is_italic
+    return is_bold, is_italic, bold_detected, italic_detected
 
 def detect_font(font_name):
     family = detect_font_family(font_name)
-    is_bold, is_italic = detect_font_style(font_name)
+    is_bold, is_italic, bold_detected, italic_detected = detect_font_style(font_name)
     return family, is_bold, is_italic
 
 def detect_font_with_fallback(span):
     font_name = span['font']
     flags = span['flags']
 
-    family, is_bold, is_italic = detect_font(font_name)
+    family, is_bold, is_italic, bold_detected, italic_detected = detect_font(font_name)
+    flag_bold, flag_italic = classify_font(flags)
+
     if family is None:
         family = choose_font_family(flags)
-    if not is_bold and not is_italic:
-        is_bold, is_italic = classify_font(flags)
-
+    if not bold_detected:
+        is_bold = flag_bold
+    if not italic_detected:
+        is_italic = flag_italic
 
     return family, is_bold, is_italic        
-
-
