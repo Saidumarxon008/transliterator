@@ -4,7 +4,7 @@ import streamlit as st
 import pymupdf
 import openpyxl
 import docx2txt as docx
-from backend import kiril_to_lotin, kiril_to_uzbek, lotin_to_kiril, lotin_to_uzbek, uzbek_to_lotin, classify_font, detect_font_with_fallback, choose_font
+from backend import kiril_to_lotin, kiril_to_uzbek, lotin_to_kiril, lotin_to_uzbek, uzbek_to_lotin, classify_font, detect_font_with_fallback, choose_font, font_files
 st.set_page_config(
     page_title="Alifbo o‘zgartirgich",
     page_icon="🔤",
