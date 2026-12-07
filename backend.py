@@ -8,8 +8,6 @@ import streamlit as st
 #failed import import docx2txt
 #failed import import docx
 
-csv_path = Path(__file__).parent / "lotin_kiril_new.csv"
-lotin_kiril_pd = pd.read_csv(csv_path)
 kiril = [
     'А', 'а', 'Б', 'б', 'В', 'в', 'Г', 'г',
     'Д', 'д', 'Е', 'е', 'Ё', 'ё', 'Ж', 'ж',
@@ -47,53 +45,6 @@ uzbek = [
 #    "", "", "", "", 
     'E', 'e', 'Yu', 'yu', 'Ya', 'ya',
     'Ö', 'ö', 'Q', 'q', 'Ğ', 'ğ', 'H', 'h'
-]
-
-
-test_cases = [
-    ("Салом", "Salom"),
-    ("Шаҳар", "Shahar"),
-    ("Чой", "Choy"),
-    ("Ўзбекистон", "Oʻzbekiston"),
-    ("Ғалаба", "Gʻalaba"),
-    ("Қалам", "Qalam"),
-    ("Ҳаво", "Havo"),
-    ("Ёшлик", "Yoshlik"),
-    ("Яхши", "Yaxshi"),
-    ("Юлдуз", "Yulduz"),
-    ("ШАҲАР", "SHAHAR"),
-    ("ЧИРОЙЛИ", "CHIROYLI"),
-    ("ЎЗБЕКИСТОН", "OʻZBEKISTON"),
-    ("Ғўза", "Gʻoʻza"),
-    ("СҲ?", "SH?"),
-    ("Китоб 123", "Kitob 123"),
-    ("Салом, дунё!", "Salom, dunyo!"),
-    ("АБВ abc", "ABV abc"),
-    ("Компьютер", "Kompyuter"),
-    ("Подъезд", "Podyezd"),
-    ('аъзоларимиз', 'aʻzolarimiz'),
-]
-
-test_cases2 = [
-    ("Salom", "Салом"),
-    ("Shahar", "Шаҳар"),
-    ("Choy", "Чой"),
-    ("Oʻzbekiston", "Ўзбекистон"),
-    ("Gʻalaba", "Ғалаба"),
-    ("Qalam", "Қалам"),
-    ("Havo", "Ҳаво"),
-    ("Yoshlik", "Ёшлик"),
-    ("Yaxshi", "Яхши"),
-    ("Yulduz", "Юлдуз"),
-    ("SHAHAR", "ШАҲАР"),
-    ("CHIROYLI", "ЧИРОЙЛИ"),
-    ("OʻZBEKISTON", "ЎЗБЕКИСТОН"),
-    ( "Gʻoʻza", "Ғўза"),
-    ("Kitob 123","Китоб 123"),
-    ("Salom, dunyo!", "Салом, дунё!"),
-    ("Kompyuter", "Компьютер"),
-    ("Podyezd", "Подъезд"),
-    ('aʻzolarimiz', 'аъзоларимиз'),
 ]
 
 
@@ -195,17 +146,6 @@ def kiril_to_uzbek(text):
         text = text.replace(kiril[i], uzbek[i])
     return text
 
-def test_engine(data, function, input_column, expected_column):
-    for input_text, expected in zip(data[input_column], data[expected_column]):
-        actual = function(input_text)
-        if actual == expected:
-            print("Pass:", actual)
-            pass
-        else:
-            print("FAIL:", input_text)
-            print("Expected:", expected)
-            print("Got:", actual)
-
 def classify_font(flags):
     is_bold = bool(flags & 16)
     is_italic = bool(flags & 2)
@@ -264,17 +204,37 @@ font_files = {
         'bold_italic': 'DejaVuSerif-BoldItalic.ttf'
     },
 }
-def iter():
-    for bold, italic, mono, serif in product([False, True], repeat=4):
-        flags = (
-            (16 if bold else 0)
-            | (2 if italic else 0)
-            | (8 if mono else 0)
-            | (4 if serif else 0)
-        )
 
-        st.write(
-            f'Bold={bold}, Italic={italic}, '
-            f'Mono={mono}, Serif={serif} -> '
-            f'{choose_font(flags)}'
-        )
+def detect_font_family(font_name):
+    font_name = font_name.lower()
+
+    if any(name in font_name for name in ('mono', 'courier', 'consolas')):
+        return 'mono'
+    elif any(name in font_name for name in ('serif', 'times', 'georgia'):
+        return 'serif'
+    elif any(name in font_name for name in ('sans', 'arial', 'helvetica', 'calibri'):
+        return 'sans'
+    else:
+        return None
+
+def detect_font_style(font_name):
+    font_name = font_name.lower()
+
+    is_bold = False
+    is_italic = False
+
+    if any(name in font_name for name in ('bold', 'semibold', 'black', 'heavy')):
+        is_bold = True
+    
+    if any(name in font_name for name in ('italic', 'ital', 'oblique')):
+        is_italic = True
+
+    return is_bold, is_italic
+
+def detect_font(font_name):
+    family = detect_font_family(font_name)
+    is_bold, is_italic = detect_font_style(font_name)
+    return family, is_bold, is_italic
+
+def detect_font_with_fallback(span):
+
