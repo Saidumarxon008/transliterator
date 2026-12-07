@@ -4,7 +4,7 @@ import streamlit as st
 import pymupdf
 import openpyxl
 import docx2txt as docx
-from backend import kiril_to_lotin, kiril_to_uzbek, lotin_to_kiril, lotin_to_uzbek, uzbek_to_lotin, classify_font, detect_font_with_fallback, choose_font, supports_text
+from backend import kiril_to_lotin, kiril_to_uzbek, lotin_to_kiril, lotin_to_uzbek, uzbek_to_lotin, classify_font, detect_font_with_fallback, choose_font
 st.set_page_config(
     page_title="Alifbo o‘zgartirgich",
     page_icon="🔤",
@@ -32,6 +32,17 @@ st.markdown(
 st.title("Alifbo o‘zgartirgich")
 st.write("O‘zbekcha matnlarni turli alifbolarga o‘zgartiring")
 
+
+def supports_text(font, text):
+    for family, styles, in font_files.items:
+        st.write(f'### {family}')
+
+        for style, font_path in styles.items():
+            font = pymupdf.Font(fontfile=str(font_path))
+            st.write(f'**{style}**')
+
+            for char in "Oʻzbekiston Ғалаба Қалам":
+                st.write(char, font.has_glyph(ord(char)))
 
 col1, middle_col, col2 = st.columns([1, 0.5, 1])
 
