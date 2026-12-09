@@ -165,7 +165,7 @@ def choose_font_family(flags):
     else:
         return 'sans'
 
-def choose_font(span):
+def choose_font(span, text):
     family, is_bold, is_italic = detect_font_with_fallback(span)
     styles = {
         (False, False): 'regular',
@@ -174,9 +174,16 @@ def choose_font(span):
         (True, True): 'bold_italic'
     }
     style = styles[(is_bold, is_italic)]
-    
-    return font_files[family][style]
 
+    font_path = font_files[family][style]
+
+    fotn = pymupdf.Font(fontfile=str(font_path))
+
+    if supports_text(font, text):
+        return font_path
+    else:
+        return None
+        
 font_files = {
     'sans': {
         'regular': font_path / 'DejaVuSans.ttf',
@@ -248,3 +255,6 @@ def detect_font_with_fallback(span):
         is_italic = flag_italic
 
     return family, is_bold, is_italic   
+
+def supports_text(font, text):
+    return all(font.has_glyph(ord(char)) for char in text)
