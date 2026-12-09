@@ -118,14 +118,16 @@ def file_import(upload_file, source, target):
 
                         for span in line['spans']:
                             original_text = span['text']
-                            
-                            st.write(choose_font(span, 'shfda'))
-                            st.write(choose_font(span, 'â, ê, î, ô, û '))
 
                             if original_text:
                                 rect = pymupdf.Rect(span['bbox'])
                                 converted_text = converter(original_text)
                                 replacements.append((page, rect, converted_text))
+                            
+                            st.write(choose_font(span, original_text))
+                            st.write("Original text:", original_text])
+                            st.write("Converted text:", converted_text)
+                            st.write("Original font size:", span["size"])
 
             for page, rect, converted_text in replacements:
                 page.add_redact_annot(rect, fill=(1,1,1))
