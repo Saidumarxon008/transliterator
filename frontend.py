@@ -125,7 +125,7 @@ def file_import(upload_file, source, target):
                                 replacements.append((page, rect, converted_text))
                             
                             st.write(choose_font(span, original_text))
-                            st.write("Original text:", original_text])
+                            st.write("Original text:", original_text)
                             st.write("Converted text:", converted_text)
                             st.write("Original font size:", span["size"])
 
