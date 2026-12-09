@@ -178,6 +178,10 @@ def choose_font(span, text):
 
     font_path = font_files[family][style]
 
+    st.write('Font path:', repr(font_path))
+    st.write('Exists:', font_path.exists())
+    st.write('File size:', font_path.stat().st_size if font_path.exists else 'Missing')
+
     font = pymupdf.Font(fontfile=str(font_path))
 
     if supports_text(font, text):
