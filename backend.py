@@ -4,6 +4,7 @@ import re
 from pathlib import Path
 from itertools import product
 import streamlit as st
+import pymupdf
 #from PyPDF import PdfFileReader
 #failed import import docx2txt
 #failed import import docx
@@ -177,13 +178,13 @@ def choose_font(span, text):
 
     font_path = font_files[family][style]
 
-    fotn = pymupdf.Font(fontfile=str(font_path))
+    font = pymupdf.Font(fontfile=str(font_path))
 
     if supports_text(font, text):
         return font_path
     else:
         return None
-        
+
 font_files = {
     'sans': {
         'regular': font_path / 'DejaVuSans.ttf',
