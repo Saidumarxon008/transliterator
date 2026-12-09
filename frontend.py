@@ -118,8 +118,8 @@ def file_import(upload_file, source, target):
 
                         for span in line['spans']:
                             original_text = span['text']
-
-                            supports_text(font, original_text)
+                            
+                            st.write(choose_font(span, original_text))
 
                             if original_text:
                                 rect = pymupdf.Rect(span['bbox'])
