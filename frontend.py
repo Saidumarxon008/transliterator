@@ -34,7 +34,7 @@ st.write("O‘zbekcha matnlarni turli alifbolarga o‘zgartiring")
 
 
 def supports_text(font, text):
-    for family, styles, in font_files.items():
+    for family, styles in font_files.items():
         st.write(f'### {family}')
 
         for style, font_path in styles.items():
@@ -130,6 +130,8 @@ def file_import(upload_file, source, target):
                         for span in line['spans']:
                             original_text = span['text']
 
+                            st.write(font_path)
+                            st.write(font_path.exists())
                             supports_text(font, original_text)
 
                             if original_text:

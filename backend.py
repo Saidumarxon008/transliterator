@@ -146,6 +146,8 @@ def kiril_to_uzbek(text):
         text = text.replace(kiril[i], uzbek[i])
     return text
 
+font_path = Path(__file__).resolve().parent / 'fonts' / 'ttf'
+
 def classify_font(flags):
     is_bold = bool(flags & 16)
     is_italic = bool(flags & 2)
@@ -177,22 +179,22 @@ def choose_font(span):
 
 font_files = {
     'sans': {
-        'regular': 'DejaVuSans.ttf',
-        'bold': 'DejaVuSans-Bold.ttf',
-        'italic': 'DejaVuSans-Oblique.ttf',
-        'bold_italic': 'DejaVuSans-BoldOblique.ttf'
+        'regular': font_path / 'DejaVuSans.ttf',
+        'bold': font_path / 'DejaVuSans-Bold.ttf',
+        'italic': font_path / 'DejaVuSans-Oblique.ttf',
+        'bold_italic': font_path / 'DejaVuSans-BoldOblique.ttf'
     },
     'mono': {
-        'regular': 'DejaVuSansMono.ttf',
-        'bold': 'DejaVuSansMono-Bold.ttf',
-        'italic': 'DejaVuSansMono-Oblique.ttf',
-        'bold_italic': 'DejaVuSansMono-BoldOblique.ttf'
+        'regular': font_path / 'DejaVuSansMono.ttf',
+        'bold': font_path / 'DejaVuSansMono-Bold.ttf',
+        'italic': font_path / 'DejaVuSansMono-Oblique.ttf',
+        'bold_italic': font_path / 'DejaVuSansMono-BoldOblique.ttf'
     },
     'serif': {
-        'regular': 'DejaVuSerif.ttf',
-        'bold': 'DejaVuSerif-Bold.ttf',
-        'italic': 'DejaVuSerif-Italic.ttf',
-        'bold_italic': 'DejaVuSerif-BoldItalic.ttf'
+        'regular': font_path / 'DejaVuSerif.ttf',
+        'bold': font_path / 'DejaVuSerif-Bold.ttf',
+        'italic': font_path / 'DejaVuSerif-Italic.ttf',
+        'bold_italic': font_path / 'DejaVuSerif-BoldItalic.ttf'
     },
 }
 
