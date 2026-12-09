@@ -34,15 +34,7 @@ st.write("O‘zbekcha matnlarni turli alifbolarga o‘zgartiring")
 
 
 def supports_text(font, text):
-    for family, styles in font_files.items():
-        st.write(f'### {family}')
-
-        for style, font_path in styles.items():
-            font = pymupdf.Font(fontfile=str(font_path))
-            st.write(f'**{style}**')
-
-            for char in "Oʻzbekiston Ғалаба Қалам":
-                st.write(char, font.has_glyph(ord(char)))
+    return all(font.has_glyph(ord(char)) for char in text)
 
 col1, middle_col, col2 = st.columns([1, 0.5, 1])
 
@@ -117,8 +109,8 @@ def file_import(upload_file, source, target):
             font_path = Path(__file__).parent/'fonts'/'ttf'/'DejaVuSans.ttf'
             font = pymupdf.Font(fontfile=str(font_path))
             replacements = []
-            st.write(font_path)
-            st.write(font_path.exists())
+
+            st.write(supports_text(font, "Oʻzbekiston Ғалаба Қалам"))
 
             for page in working_doc:
                 page_data = page.get_text('dict')
