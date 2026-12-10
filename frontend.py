@@ -144,6 +144,18 @@ def file_import(upload_file, source, target):
                     fontsize=7.7,
                     color=(0,0,0)
                 )
+                
+                rect = pymupdf.Rect(span['bbox'])
+
+                st.write('Text:', repr(converted_text))
+                st.write('Rectangle width:', rect.width)
+                st.write('Rectangle height:', rect.height)
+                st.write('Font text width:', font.text_length(converted_text, fontsize=span['size']))
+                st.write('Font size:', span['size'])
+
+                if not span['text'].strip():
+                    continue
+
             if result < 0:
                 st.warning(f'Text did not fit: {converted_text}')
 
