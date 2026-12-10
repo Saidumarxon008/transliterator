@@ -155,7 +155,7 @@ def file_import(upload_file, source, target):
 
                 max_fontsize = span['size'] * rect.width / font.text_length(
                     converted_text,
-                    font_size=span['size']
+                    fontsize=span['size']
                 )
                 st.write(max_fontsize)
 
