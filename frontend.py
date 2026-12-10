@@ -159,10 +159,16 @@ def file_import(upload_file, source, target):
                 st.write('Font text width:', font.text_length(converted_text, fontsize=span['size']))
                 st.write('Font size:', span['size'])
 
-                max_fontsize = span['size'] * rect.width / font.text_length(
+                max_width_size = span["size"] * rect.width / font.text_length(
                     converted_text,
-                    fontsize=span['size']
+                    fontsize=span["size"]
                 )
+                font_height = font.ascender - font.descender
+                max_height_size = rect.height / font_height
+                max_fontsize = min(max_width_size, max_height_size)
+                st.write(font_height)
+                st.write(max_width_size)
+                st.write(max_height_size)
                 st.write(max_fontsize)
                 st.write(result)
 
