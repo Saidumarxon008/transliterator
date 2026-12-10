@@ -153,6 +153,12 @@ def file_import(upload_file, source, target):
                 st.write('Font text width:', font.text_length(converted_text, fontsize=span['size']))
                 st.write('Font size:', span['size'])
 
+                max_fontsize = span['size'] * rect.width / font.text_length(
+                    converted_text,
+                    font_size=span['size']
+                )
+                st.write(max_fontsize)
+
                 if not span['text'].strip():
                     continue
 
