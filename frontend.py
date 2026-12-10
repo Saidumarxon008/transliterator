@@ -136,8 +136,14 @@ def file_import(upload_file, source, target):
                 page.apply_redactions(images=0, graphics=0)
 
             for page, rect, converted_text in replacements:
+                test_rec = pymupdf.Rect(
+                    rect.x0,
+                    rect.y0,
+                    rect.x1,
+                    rect.y1 + 5
+                )
                 result = page.insert_textbox(
-                    rect, 
+                    test_rect, 
                     converted_text,
                     fontname='myfont',
                     fontfile=str(font_path),
