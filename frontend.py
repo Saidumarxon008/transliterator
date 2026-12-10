@@ -164,6 +164,7 @@ def file_import(upload_file, source, target):
                     fontsize=span['size']
                 )
                 st.write(max_fontsize)
+                st.write(result)
 
                 if not span['text'].strip():
                     continue
