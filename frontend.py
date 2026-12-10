@@ -166,11 +166,11 @@ def file_import(upload_file, source, target):
                 font_height = font.ascender - font.descender
                 max_height_size = rect.height / font_height
                 max_fontsize = min(max_width_size, max_height_size)
-                st.write(font_height)
-                st.write(max_width_size)
-                st.write(max_height_size)
-                st.write(max_fontsize)
-                st.write(result)
+                st.write('font_height',font_height)
+                st.write('max_width_size',max_width_size)
+                st.write('max_height_size',max_height_size)
+                st.write('max_fontsize',max_fontsize)
+                st.write('result',result)
 
                 if not span['text'].strip():
                     continue
