@@ -103,8 +103,20 @@ def file_import(upload_file, source, target):
         elif upload_file.type == 'application/pdf':
             working_doc = pymupdf.open(stream=upload_file.getvalue(), filetype='pdf')
             converter = converters.get((source, target))
-            font_path = Path(__file__).parent/'fonts'/'ttf'/'DejaVuSans.ttf'
+            if converted is None:
+                st.warning("Bu alifbo juftligi qo'llab quvvatlanmaydi")
+                st.download_button(
+                    label='Yuklab olish',
+                    data=upload_file.getvalue(),
+                    file_name=f'{Path(upload_file.name).stem}_converted.pdf',
+                    mime='application/pdf'
+                )
+                return
+            font_path = choose_font(span, converted_text)
             font = pymupdf.Font(fontfile=str(font_path))
+            if font_path is None:
+                st.warning(f'Unsupported characters in: {converted_text}')
+                continue
             replacements = []
 
             for page in working_doc:
@@ -131,26 +143,26 @@ def file_import(upload_file, source, target):
                                 )
                                 st.write(font_size)
 
-                                replacements.append((page, rect, converted_text))
+                                replacements.append((page, rect, converted_text, font_path, font_size))
 
-            for page, rect, converted_text in replacements:
+            for page, rect, converted_text, font_path, font_size in replacements:
                 page.add_redact_annot(rect, fill=(1,1,1))
 
             for page in working_doc:
                 page.apply_redactions(images=0, graphics=0)
 
-            for page, rect, converted_text in replacements:
+            for page, rect, converted_text, font_path, font_size in replacements:
                 result = page.insert_textbox(
                     rect, 
                     converted_text,
                     fontname='myfont',
                     fontfile=str(font_path),
-                    fontsize=7.7,
+                    fontsize=font_size,
                     color=(0,0,0)
                 )
 
-            if result < 0:
-                st.warning(f'Text did not fit: {converted_text}')
+                if result < 0:
+                    st.warning(f'Text did not fit: {converted_text}')
 
             pdf_bytes = working_doc.tobytes()
             working_doc.close()
@@ -158,7 +170,7 @@ def file_import(upload_file, source, target):
             st.download_button(
                 label = 'Yuklab olish',
                 data = pdf_bytes,
-                file_name=f'Path(upload_file.name)_converterd.pdf',
+                file_name=f'{Path(upload_file.name).stem}_converterd.pdf',
                 mime = 'application/pdf'
             )
         elif upload_file.type == 'application/vnd.openxmlformats-officedocument.wordprocessingml.document':

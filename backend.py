@@ -261,12 +261,12 @@ def supports_text(font, text):
     return all(font.has_glyph(ord(char)) for char in text)
 
 def calculate_fontsize(rect, text, font, original_size):
+    if not text:
+        return original_size
+
     max_width_size = original_size * rect.width / font.text_length(
         text, fontsize=original_size
     )
     font_height = font.ascender - font.descender
     max_height_size = rect.height / font_height
-    if not text:
-        return original_size
-
     return min(max_width_size, max_height_size, original_size)
