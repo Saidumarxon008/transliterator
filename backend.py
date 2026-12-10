@@ -259,3 +259,6 @@ def detect_font_with_fallback(span):
 
 def supports_text(font, text):
     return all(font.has_glyph(ord(char)) for char in text)
+
+def calculate_fontsize(rect, text, font, original_size):
+    
