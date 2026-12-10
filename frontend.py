@@ -112,7 +112,6 @@ def file_import(upload_file, source, target):
                     mime='application/pdf'
                 )
                 return
-            font = pymupdf.Font(fontfile=str(font_path))
             replacements = []
 
             for page in working_doc:
@@ -127,6 +126,7 @@ def file_import(upload_file, source, target):
                         for span in line['spans']:
                             original_text = span['text']
                             font_path = choose_font(span, converted_text)
+                           font = pymupdf.Font(fontfile=str(font_path))
 
                             if font_path is None:
                                 st.warning(f'Unsupported characters in: {converted_text}')
