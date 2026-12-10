@@ -103,7 +103,7 @@ def file_import(upload_file, source, target):
         elif upload_file.type == 'application/pdf':
             working_doc = pymupdf.open(stream=upload_file.getvalue(), filetype='pdf')
             converter = converters.get((source, target))
-            if converted is None:
+            if converter is None:
                 st.warning("Bu alifbo juftligi qo'llab quvvatlanmaydi")
                 st.download_button(
                     label='Yuklab olish',
