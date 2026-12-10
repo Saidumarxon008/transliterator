@@ -125,6 +125,7 @@ def file_import(upload_file, source, target):
 
                         for span in line['spans']:
                             original_text = span['text']
+                            converted_text = converter(original_text)
                             font_path = choose_font(span, converted_text)
                             font = pymupdf.Font(fontfile=str(font_path))
 
@@ -134,8 +135,7 @@ def file_import(upload_file, source, target):
 
                             if original_text:
                                 rect = pymupdf.Rect(span['bbox'])
-                                converted_text = converter(original_text)
-                                
+                                                                
                                 font_size = calculate_fontsize(
                                     rect, 
                                     converted_text,
